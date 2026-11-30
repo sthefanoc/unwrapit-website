@@ -96,6 +96,8 @@
 .site-footer { background: var(--color-mint); color: var(--color-indigo); border-top: 1px solid var(--color-stroke); }
 .home-footer { display: flex; flex-direction: column; align-items: center; gap: 36px; padding-block: 80px; }
 .home-reviews { display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: 24px; line-height: 1; letter-spacing: -.03em; }
+.home-reviews, .home-trustbox { width: 100%; }
+.home-trustbox { min-height: 24px; }
 .home-footer-badges { display: flex; width: 100%; align-items: center; justify-content: center; gap: 126px; border-top: 1px solid var(--color-stroke); padding-top: 36px; }
 .home-footer-badges img { height: 87px; width: auto; }
 .home-footer nav ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px 64px; font-size: 18px; }
