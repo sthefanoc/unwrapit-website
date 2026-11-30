@@ -130,6 +130,12 @@
       --type-lead: 200 1.125rem/1.22 var(--font-sans); /* 18 / 22px */
     }
   }
+  /* Tailwind v4 leaves buttons on cursor: default; restore the pointer for anything clickable. */
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  summary {
+    cursor: pointer;
+  }
   html {
     scroll-behavior: smooth;
     scroll-padding-top: calc(var(--header-height) + 16px);

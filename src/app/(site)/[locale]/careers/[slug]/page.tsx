@@ -60,7 +60,7 @@ export default async function CareerPage({params}: PageProps<'/[locale]/careers/
           {t(doc.summary, locale) ? <p className="type-h5 text-muted">{t(doc.summary, locale)}</p> : null}
           <RichText value={doc.body} locale={locale} />
           {doc.applicationUrl && doc.active ? (
-            <a href={doc.applicationUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center border-2 border-pink-dark bg-pink-dark px-7 py-3 text-white transition hover:bg-white hover:text-pink-dark">
+            <a href={doc.applicationUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 cursor-pointer items-center border-2 border-pink-dark bg-pink-dark px-7 py-3 text-white transition hover:bg-white hover:text-pink-dark">
               {t(labels.applyNow, locale) ?? 'Apply now'}
             </a>
           ) : null}

@@ -81,7 +81,7 @@ export default async function LocaleLayout({children, params}: LayoutProps<'/[lo
         <RichText value={settings.experienceBody} locale={locale} className="prose-unwrapit type-h5" />
         <BulletList bullets={settings.experienceBullets} locale={locale} />
       </div>
-      <div className="border-2 border-stroke bg-white p-6 md:p-8">
+      <div className="bg-white p-6 md:p-8">
         <SanityForm form={settings.experienceForm} locale={locale} />
       </div>
     </div>

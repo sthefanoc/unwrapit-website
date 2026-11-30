@@ -7,7 +7,7 @@ import {asColor, buttonPrimary, buttonSecondary} from './colors'
 
 // Figma CTAs: 2px corners, 2px inside stroke, 44px tall (58px for in-section buttons via size="lg").
 const base =
-  'group relative inline-flex min-h-11 items-center justify-center gap-2 rounded-xs border-2 px-7 py-2.5 type-cta whitespace-nowrap transition-all duration-300 ease-(--ease-out-soft) hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-60'
+  'group relative inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xs border-2 px-7 py-2.5 type-cta whitespace-nowrap transition-all duration-300 ease-(--ease-out-soft) hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-60'
 
 const sizes = {md: '', lg: 'lg:min-h-[58px]'}
 export type ButtonSize = keyof typeof sizes
