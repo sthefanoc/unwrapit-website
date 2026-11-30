@@ -2,7 +2,9 @@
 
 [build.environment]
   # Netlify's secrets scanner fails the deploy when an env var's value appears in the repo or build
-  # output. These two are not secrets: the dataset name ("production") is public by design
-  # (NEXT_PUBLIC_*) and shows up in comments/config everywhere, and the sender address is
-  # hard-coded as a fallback in src/app/actions/submit-form.ts and documented in .env.example.
-  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_SANITY_DATASET,FORMS_FROM_EMAIL"
+  # output. None of these are secrets:
+  # - NEXT_PUBLIC_SANITY_PROJECT_ID / _DATASET are public by design (shipped to the browser and
+  #   embedded in every Sanity image URL in the rendered HTML).
+  # - FORMS_FROM_EMAIL is hard-coded as a fallback in src/app/actions/submit-form.ts.
+  # - SEED_FORM_RECIPIENTS is hard-coded as a fallback in scripts/seed/index.ts (local seed script only).
+  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_SANITY_PROJECT_ID,NEXT_PUBLIC_SANITY_DATASET,FORMS_FROM_EMAIL,SEED_FORM_RECIPIENTS"
