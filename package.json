@@ -6,22 +6,47 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "seed:build": "tsx scripts/seed/index.ts",
+    "seed:import": "pnpm seed:build && node --env-file-if-exists=.env.local -e \"process.env.SANITY_AUTH_TOKEN ||= process.env.SANITY_API_WRITE_TOKEN; require('child_process').execFileSync('pnpm', ['exec', 'sanity', 'dataset', 'import', 'seed/production.ndjson', process.env.NEXT_PUBLIC_SANITY_DATASET || 'production', '--replace', '--allow-failing-assets'], {stdio: 'inherit'})\"",
+    "sanity:deploy-schema": "sanity schema deploy",
+    "seed:i18n": "tsx scripts/seed/translate.ts",
+    "check:launch": "tsx scripts/check-launch.ts"
   },
   "dependencies": {
+    "@portabletext/react": "^8.0.1",
+    "@sanity/icons": "^5.4.0",
+    "@sanity/image-url": "^2.2.0",
+    "@sanity/vision": "^6.25.0",
+    "groq": "^6.25.0",
+    "groq-js": "^2.0.3",
     "next": "16.4.6",
+    "next-sanity": "13.5.1",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "resend": "^6.40.1",
+    "sanity": "6.25.0",
+    "server-only": "^0.0.1",
+    "styled-components": "^6.7.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
+    "@types/jsdom": "^30.0.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "csv-parse": "^7.0.3",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "jsdom": "^31.0.1",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   },
-  "packageManager": "pnpm@12.23.0"
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  }
 }

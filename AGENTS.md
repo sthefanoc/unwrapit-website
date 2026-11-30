@@ -7,3 +7,11 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Design system
+
+The Figma "Design system" section is the visual reference for the whole site:
+https://www.figma.com/design/K199K9t28Xz2NKBmJmBxCM/Unwrapit-Website?node-id=2-1308
+
+Read `DESIGN_SYSTEM.md` before touching styles. Use only its colour tokens and `type-*` classes
+(defined in `src/app/globals.css`); don't introduce raw hex values or ad-hoc text sizes in components.

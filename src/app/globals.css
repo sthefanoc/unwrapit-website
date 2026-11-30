@@ -1,26 +1,373 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * Design tokens — source of truth is the Figma "Design system" section:
+ * https://www.figma.com/design/K199K9t28Xz2NKBmJmBxCM/Unwrapit-Website?node-id=2-1308
+ * See DESIGN_SYSTEM.md. Do not add colours or type sizes that are not in that file.
+ */
+@theme {
+  --font-sans: var(--font-archivo), 'Trebuchet MS', system-ui, sans-serif;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Light Mode Functional Palette */
+  --color-mint: #f6fffb; /* Light Background */
+  --color-layover: #e2f4ec; /* Content Layover */
+  --color-stroke: #c0d6cc; /* Stroke */
+  --color-stroke-dark: #a1b5ac; /* Dark Stroke Hover */
+  --color-indigo: #15112a; /* Primary Black */
+  /* Secondary text: Primary Black at 75% (as used across the Figma pages). */
+  --color-muted: color-mix(in srgb, #15112a 75%, transparent);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Brand colours — base (100%) and dark shade. Tints are opacities of the base: /12.5, /25, /50, /75. */
+  --color-pink: #ff00db; /* Magenta */
+  --color-pink-dark: #b20099;
+  --color-pink-cta: #b20099; /* alias of pink-dark, kept for existing styles */
+  --color-red: #ff584e;
+  --color-red-dark: #ce382f;
+  --color-yellow: #ffe029;
+  --color-green: #08f085;
+  --color-green-dark: #00ca6d;
+  --color-teal: #78f7d1;
+  --color-teal-dark: #58bd9f;
+  --color-mint-bright: #b1ffff; /* "Mint" in Figma */
+  --color-cerulean: #4ddce5;
+  --color-cerulean-dark: #1cb3bd;
+  --color-blue: #086efa;
+  --color-blue-dark: #03439c;
+  --color-purple: #7602ff;
+  --color-purple-dark: #5100b0;
+  --color-darkpurple: #5100b0; /* alias of purple-dark, used by Sanity colour options */
+
+  --container-site: 1440px;
+  --container-wide: 1448px;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-wiggle: wiggle 0.6s ease-in-out;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-10px) rotate(-2deg);
+    }
+  }
+  @keyframes wiggle {
+    0%,
+    100% {
+      transform: rotate(0);
+    }
+    25% {
+      transform: rotate(-8deg);
+    }
+    75% {
+      transform: rotate(6deg);
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  :root {
+    --header-height: 88px;
+    color-scheme: light;
+    interpolate-size: allow-keywords;
+
+    /*
+     * Typography scale (Figma "Typography"): size / line-height / weight / tracking.
+     * Mobile & tablet values here, desktop values from the lg breakpoint.
+     */
+    --type-h1: 300 2.75rem/1 var(--font-sans); /* 44 */
+    --type-h1-ls: -0.02em;
+    --type-h2: 300 2rem/1 var(--font-sans); /* 32 */
+    --type-h2-ls: -0.02em;
+    --type-h3: 300 1.5rem/1.09 var(--font-sans); /* 24 */
+    --type-h3-ls: -0.02em;
+    --type-h4: 400 1.25rem/1.25 var(--font-sans); /* 20 */
+    --type-h4-ls: -0.03em;
+    --type-h5: 200 1.125rem/1.3 var(--font-sans); /* 18 */
+    --type-h5-ls: -0.03em;
+    --type-h6: 200 1rem/1.2 var(--font-sans); /* 16 */
+    --type-h6-ls: -0.02em;
+    --type-body: 300 1rem/1.35 var(--font-sans); /* 16 */
+    --type-body-ls: -0.005em;
+    --type-tag: 500 0.75rem/1 var(--font-sans); /* 12, uppercase */
+    --type-tag-ls: 0.05em;
+    --type-cta: 400 0.9375rem/1.09 var(--font-sans); /* 15 */
+    --type-legal: 300 0.75rem/1.3 var(--font-sans); /* 12 */
+    /* Lead copy under page and section headings (page designs): 16 / 19px / Extra Light. */
+    --type-lead: 200 1rem/1.19 var(--font-sans);
+    --type-lead-ls: -0.02em;
+  }
+  @media (width >= 48rem) {
+    :root {
+      --header-height: 105px;
+    }
+  }
+  @media (width >= 64rem) {
+    :root {
+      --type-h1: 200 3.75rem/1.2 var(--font-sans); /* 60 */
+      --type-h2: 200 3rem/1 var(--font-sans); /* 48 */
+      --type-h3: 300 1.75rem/1 var(--font-sans); /* 28 */
+      --type-h3-ls: 0em;
+      --type-h4: 400 1.5rem/1 var(--font-sans); /* 24 */
+      --type-h5: 300 1.25rem/1.3 var(--font-sans); /* 20 */
+      --type-h6: 400 1.125rem/1.25 var(--font-sans); /* 18 */
+      --type-h6-ls: -0.003em;
+      --type-tag: 500 0.875rem/1 var(--font-sans); /* 14, uppercase */
+      --type-cta: 400 1.125rem/1.09 var(--font-sans); /* 18 */
+      --type-legal: 300 0.875rem/1.3 var(--font-sans); /* 14 */
+      --type-lead: 200 1.125rem/1.22 var(--font-sans); /* 18 / 22px */
+    }
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-height) + 16px);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-mint text-indigo font-sans antialiased;
+    font: var(--type-body);
+    letter-spacing: var(--type-body-ls);
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-purple);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-teal);
+    color: var(--color-indigo);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+
+/* Type styles from the Figma design system, as utilities so they work with responsive variants (lg:type-h4). */
+@utility type-h1 {
+  font: var(--type-h1);
+  letter-spacing: var(--type-h1-ls);
+}
+@utility type-h2 {
+  font: var(--type-h2);
+  letter-spacing: var(--type-h2-ls);
+}
+@utility type-h3 {
+  font: var(--type-h3);
+  letter-spacing: var(--type-h3-ls);
+}
+@utility type-h4 {
+  font: var(--type-h4);
+  letter-spacing: var(--type-h4-ls);
+}
+@utility type-h5 {
+  font: var(--type-h5);
+  letter-spacing: var(--type-h5-ls);
+}
+@utility type-h6 {
+  font: var(--type-h6);
+  letter-spacing: var(--type-h6-ls);
+}
+@utility type-body {
+  font: var(--type-body);
+  letter-spacing: var(--type-body-ls);
+}
+@utility type-tag {
+  font: var(--type-tag);
+  letter-spacing: var(--type-tag-ls);
+  text-transform: uppercase;
+}
+@utility type-cta {
+  font: var(--type-cta);
+  letter-spacing: 0;
+}
+@utility type-legal {
+  font: var(--type-legal);
+  letter-spacing: 0;
+}
+@utility type-lead {
+  font: var(--type-lead);
+  letter-spacing: var(--type-lead-ls);
+}
+
+@layer components {
+  /* Page frame from the Figma pages: 1440px wide with 112px gutters (24px on phones). */
+  .container-site {
+    @apply mx-auto w-full max-w-(--container-site);
+    padding-inline: clamp(24px, 7.778vw, 112px);
+  }
+
+  /*
+   * Type styles from the Figma design system. Use these instead of ad-hoc
+   * text-size / font-weight utility combinations. display-1/2/3 and eyebrow are aliases kept
+   * for existing markup (H1/H2/H3 and Tag).
+   */
+  /* Hero image band (gift ideas page): soft mint stripe that fades out at top and bottom. */
+  .hero-band {
+    --band: color-mix(in srgb, color-mix(in srgb, var(--color-teal-dark) 50%, var(--color-teal)) 60%, var(--color-mint));
+    background: linear-gradient(
+      to bottom,
+      transparent 3%,
+      color-mix(in srgb, var(--band) 94%, transparent) 24%,
+      var(--band) 46%,
+      color-mix(in srgb, var(--band) 98%, transparent) 72%,
+      transparent 96%
+    );
+  }
+
+  /* Aliases kept for existing markup. */
+  .display-1 {
+    font: var(--type-h1);
+    letter-spacing: var(--type-h1-ls);
+  }
+  .display-2 {
+    font: var(--type-h2);
+    letter-spacing: var(--type-h2-ls);
+  }
+  .display-3 {
+    font: var(--type-h3);
+    letter-spacing: var(--type-h3-ls);
+  }
+  .eyebrow {
+    font: var(--type-tag);
+    letter-spacing: var(--type-tag-ls);
+    text-transform: uppercase;
+  }
+
+  /*
+   * Rich text inherits the Body style from <body>; add a type class for lead copy
+   * (e.g. `prose-unwrapit type-h5`). Headings follow the H3–H5 scale.
+   */
+  .prose-unwrapit > * + * {
+    margin-top: 1.1em;
+  }
+  .prose-unwrapit h2 {
+    @apply mt-12 text-indigo;
+    font: var(--type-h3);
+    letter-spacing: var(--type-h3-ls);
+  }
+  .prose-unwrapit h3 {
+    @apply mt-10 text-indigo;
+    font: var(--type-h4);
+    letter-spacing: var(--type-h4-ls);
+  }
+  .prose-unwrapit h4,
+  .prose-unwrapit h5 {
+    @apply mt-8 text-indigo;
+    font: var(--type-h5);
+    letter-spacing: var(--type-h5-ls);
+  }
+  .prose-unwrapit a {
+    @apply font-medium text-purple underline decoration-purple/30 decoration-2 underline-offset-4 transition-colors hover:decoration-purple;
+  }
+  .prose-unwrapit ul {
+    @apply list-disc pl-6 marker:text-pink;
+  }
+  .prose-unwrapit ol {
+    @apply list-decimal pl-6 marker:text-purple;
+  }
+  .prose-unwrapit li + li {
+    margin-top: 0.4em;
+  }
+  .prose-unwrapit blockquote {
+    @apply border-l-4 border-pink pl-5;
+    font: var(--type-h5);
+    font-style: italic;
+  }
+  .prose-unwrapit strong {
+    @apply font-medium text-indigo;
+  }
+  .prose-unwrapit figure img {
+    @apply rounded-sm;
+  }
+
+  /* Scroll reveal (progressively enhanced by <Reveal>). */
+  .reveal {
+    transition:
+      opacity 0.8s var(--ease-out-soft),
+      transform 0.8s var(--ease-out-soft);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .reveal-ready .reveal:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-ready .reveal:not(.is-visible) {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* CSS-only entrance for above-the-fold content (runs before hydration, transform only so LCP is unaffected). */
+  .rise {
+    animation: rise 0.9s var(--ease-out-soft) both;
+    animation-delay: var(--rise-delay, 0ms);
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(18px);
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  /* Highlighted words (*word* in headings) are coloured only, as in the Figma pages. */
+  .hl {
+    transition: color 0.3s;
+  }
+}
+
+/* Calculator slider (Figma): 6px dark magenta track, 22px magenta thumb. */
+@layer components {
+  .range-figma {
+    @apply h-[22px] w-full cursor-pointer appearance-none bg-transparent;
+  }
+  .range-figma::-webkit-slider-runnable-track {
+    @apply h-1.5 rounded-full bg-pink-dark;
+  }
+  .range-figma::-moz-range-track {
+    @apply h-1.5 rounded-full bg-pink-dark;
+  }
+  .range-figma::-webkit-slider-thumb {
+    @apply -mt-2 size-[22px] appearance-none rounded-full border-0 bg-pink transition-transform;
+  }
+  .range-figma::-moz-range-thumb {
+    @apply size-[22px] rounded-full border-0 bg-pink;
+  }
+  .range-figma:active::-webkit-slider-thumb {
+    @apply scale-110;
+  }
 }
