@@ -1,0 +1,8 @@
+# Build settings (command, publish dir, Next.js runtime) stay in the Netlify UI.
+
+[build.environment]
+  # Netlify's secrets scanner fails the deploy when an env var's value appears in the repo or build
+  # output. These two are not secrets: the dataset name ("production") is public by design
+  # (NEXT_PUBLIC_*) and shows up in comments/config everywhere, and the sender address is
+  # hard-coded as a fallback in src/app/actions/submit-form.ts and documented in .env.example.
+  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_SANITY_DATASET,FORMS_FROM_EMAIL"
