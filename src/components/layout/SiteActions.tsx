@@ -124,7 +124,7 @@ export function SiteActionsProvider({
           if (e.target === dialogRef.current) setExperienceOpen(false)
         }}
         aria-labelledby="experience-modal-title"
-        className="m-auto max-h-[92dvh] w-[min(1080px,94vw)] overflow-y-auto bg-mint p-0 text-indigo shadow-2xl backdrop:bg-indigo/70 backdrop:backdrop-blur-sm open:animate-[modal-in_.35s_var(--ease-out-soft)]"
+        className="m-auto max-h-[92dvh] w-[min(1080px,94vw)] overflow-y-auto bg-mint p-0 text-indigo backdrop:bg-indigo/70 backdrop:backdrop-blur-sm open:animate-[modal-in_.35s_var(--ease-out-soft)]"
       >
         <button
           type="button"

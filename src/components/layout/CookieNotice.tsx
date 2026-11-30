@@ -12,7 +12,7 @@ export function CookieNotice({text, button, label}: {text: string; button: strin
   const [dismissed, setDismissed] = useState(false)
   if (!pending || dismissed || !text) return null
   return (
-    <div role="region" aria-label={label} className="fixed right-4 bottom-4 left-4 z-40 mx-auto flex max-w-xl animate-[modal-in_.5s_var(--ease-out-soft)] items-center gap-4 border-2 border-indigo bg-white p-4 type-legal shadow-[6px_6px_0_0_var(--color-indigo)] sm:left-auto">
+    <div role="region" aria-label={label} className="fixed right-4 bottom-4 left-4 z-40 mx-auto flex max-w-xl animate-[modal-in_.5s_var(--ease-out-soft)] items-center gap-4 border-2 border-indigo bg-white p-4 type-legal sm:left-auto">
       <p className="flex-1">{text}</p>
       <button
         type="button"

@@ -70,7 +70,7 @@ export function Header({homeHref, items, buttons, mobileButtons, barButton, lang
         {labels.skip}
       </a>
       <header
-        className={`home-header fixed inset-x-0 top-0 z-50 h-(--header-height) border-b transition-all duration-300 ${scrolled || mobileOpen ? 'border-layover bg-mint/90 shadow-[0_8px_30px_-12px_rgb(21_17_42/0.18)] backdrop-blur-md' : 'border-transparent bg-mint'}`}
+        className={`home-header fixed inset-x-0 top-0 z-50 h-(--header-height) border-b transition-all duration-300 ${scrolled || mobileOpen ? 'border-layover bg-mint/90 backdrop-blur-md' : 'border-transparent bg-mint'}`}
       >
         <div className="mx-auto flex h-full max-w-(--container-wide) items-center gap-6 px-5 sm:px-8">
           <Link href={homeHref} className="shrink-0 transition-transform hover:-rotate-2" aria-label={labels.home}>
@@ -98,7 +98,7 @@ export function Header({homeHref, items, buttons, mobileButtons, barButton, lang
                       <div
                         className={`absolute top-full left-0 pt-2 transition-all duration-200 ${openIndex === i ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-1 opacity-0'}`}
                       >
-                        <ul className="min-w-60 rounded-xs border border-stroke bg-mint p-2 shadow-[0_12px_30px_-12px_rgb(21_17_42/0.25)]">
+                        <ul className="min-w-60 rounded-xs border border-stroke bg-mint p-2">
                           {item.children.map((c) => (
                             <li key={c.key}>
                               <Link

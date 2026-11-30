@@ -33,7 +33,7 @@ export function VideoEmbed({url, title, className = ''}: {url?: string; title?: 
   const embed = toEmbed(url)
   if (!embed) return null
   return (
-    <div className={`relative aspect-video w-full overflow-hidden bg-indigo shadow-[0_30px_80px_-30px_rgb(21_17_42/0.5)] ${className}`}>
+    <div className={`relative aspect-video w-full overflow-hidden bg-indigo ${className}`}>
       {playing ? (
         <iframe
           src={embed.src}
@@ -59,7 +59,7 @@ export function VideoEmbed({url, title, className = ''}: {url?: string; title?: 
             />
           )}
           {title ? <span className="absolute bottom-5 left-6 text-left type-h5 text-white">{title}</span> : null}
-          <span className="relative grid size-20 place-items-center rounded-full bg-pink text-white shadow-lg transition duration-300 group-hover:scale-110">
+          <span className="relative grid size-20 place-items-center rounded-full bg-pink text-white transition duration-300 group-hover:scale-110">
             <svg viewBox="0 0 24 24" className="ml-1 size-8" fill="currentColor" aria-hidden>
               <path d="M8 5v14l11-7z" />
             </svg>

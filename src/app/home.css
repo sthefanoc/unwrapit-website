@@ -65,7 +65,7 @@
 .home-ctaSection .prose-unwrapit { max-width: none; margin-top: 14px; color: white; }
 .home-ctaSection .reveal > .flex { margin-top: 20px; }
 .home-case-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.home-case-grid > a { padding: 30px 24px; border-width: 1px; background: transparent; box-shadow: none; }
+.home-case-grid > a { padding: 30px 24px; border-width: 1px; background: transparent; }
 .home-case-grid > a > .relative { aspect-ratio: 344 / 176; }
 .home-case-grid > a:nth-child(1) > .relative { background: var(--color-yellow); }
 .home-case-grid > a:nth-child(2) > .relative { background: var(--color-pink); }

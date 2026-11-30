@@ -14,7 +14,7 @@ export function GiftCard({g, locale, labels}: {g: any; locale: Locale; labels: L
   const learnMore = href && g.showLearnMore !== false
   const website = g.website && g.showWebsite !== false
   return (
-    <article className="group relative flex h-full flex-col rounded-xs border border-stroke bg-layover transition duration-300 ease-(--ease-out-soft) hover:-translate-y-1.5 hover:border-stroke-dark hover:shadow-[6px_6px_0_0_var(--color-yellow)]">
+    <article className="group relative flex h-full flex-col rounded-xs border border-stroke bg-layover transition duration-300 ease-(--ease-out-soft) hover:-translate-y-1.5 hover:border-stroke-dark">
       <div className="relative h-[124px] shrink-0">
         <div className="absolute inset-0 overflow-hidden">
           {g.image ? <Img image={g.image} locale={locale} fill sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 90vw" className="object-cover transition duration-700 group-hover:scale-105" /> : null}
